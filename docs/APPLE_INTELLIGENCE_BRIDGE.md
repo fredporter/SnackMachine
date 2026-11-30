@@ -38,6 +38,28 @@ service lifecycle. Budget the pilot for one small text payload and one write per
 request, with bounded time and no uDOS model call. Optional Apple model use is
 subject to the selected Shortcuts action and device availability.
 
+## Writing and organisation on Mac
+
+| Entry point | First use in uDOS |
+| --- | --- |
+| macOS Writing Tools | Proofread or rewrite selected Binder and Notepad prose, adjust tone, or organise a selection into a summary, key points, list or table. Verify selection and replacement in the uCore editor, including links and citation labels. |
+| Shortcuts with Use Model set to On-Device | Run Capture and Summarise on typed, dictated or explicitly shared text. Propose a title, short summary, tags and action items. Preview the Markdown and destination before capture. |
+| Native Swift Foundation Models integration | Evaluate repeatable Summarise Sources, Extract Decisions and Actions, and Organise Research Note skills. Use guided generation for structured fields and validate them before rendering Markdown. Check on-device model availability at runtime. |
+
+For existing notes, uCore supplies the selected Markdown and authorised
+index-resolved excerpts with source IDs. The skill returns a proposed edit.
+uCore validates the references and preserves front matter and links through
+the [Vault document save contract](../../uCore/docs/plans/USER_VAULT_LAYOUT.md#document-history-and-provenance).
+
+Start with offline Capture and Summarise on the M2. Compare model-assisted
+and plain capture, save the reviewed result into a Binder or Sandbox, and
+verify the indexed note and uFlow receipt. Use the native integration as
+the scheduled Apple model candidate once unattended execution is proven in
+the permitted Mac session. See the [local model scheduler plan](../../uCore/docs/plans/OK_ASSISTANCE_AND_LOCAL_RUNS.md#scheduled-local-model-skills).
+
+[Apple Writing Tools](https://support.apple.com/en-gu/guide/mac-help/mchldcd6c260/mac) ·
+[Apple Foundation Models](https://developer.apple.com/documentation/FoundationModels/generating-content-and-performing-tasks-with-foundation-models)
+
 ## Acceptance and rollout
 
 - Verify typed and dictated capture on the M2 Mac, including a model-free run
