@@ -1,13 +1,25 @@
-# SnackMachine Extension
+# SnackMachine
 
-SnackMachine is an optional extension for uCore that provides packaged snack catalogs,
-install flows, and advanced snack operations.
+SnackMachine is the catalogue/install lane for Snacks in the
+MarkSmith family: packaged snack catalogs, install flows, and
+Developer Mode snack operations. Snacks belong to Snackbar;
+SnackMachine catalogues and installs them. Feeds belong to
+Feedmachine.
+
+**Easy install (family hosts):** Sonic 0.1.0 one platform-detected
+install link (GitHub Releases) — Linux `sonic_0.1.0_amd64.deb`
+bootstrap, macOS interim `Sonic-0.1.0.command` launcher — then the
+Setup Story and health proof. The 0.1.0 tag is pending gate 1, the
+CmMint reference-USB boot test. Host roles: Dell = Linux host,
+iMac = Apple host, MacBook = workstation. One canonical venv per
+device (`~/Code/MarkSmith/backend/.venv`); family code runs from it
+via `PYTHONPATH` — no per-repo venvs or alias symlinks.
 
 ## Purpose
 
-- Keep uCore core runtime lean and reliable.
+- Keep the MarkSmith/Snackbar core runtime lean and reliable.
 - Deliver optional snack bundles and workflows independently.
-- Provide a stable capability contract back to uCore.
+- Provide a stable capability contract back to the host.
 
 ## Scope
 
@@ -18,10 +30,11 @@ This extension owns:
 - optional snack catalogs
 - extension capability handshake
 
-uCore core owns:
+The host (MarkSmith backend + Snackbar) owns:
 
 - backend daemon
-- popcorn menu and launchers
+- Popcorn menu and launchers (Snackbar, canonical venv:
+  `python -m snackbar.popcorn.unified_menu_simple`)
 - health checks and lifecycle
 - baseline snack queue/status APIs
 
@@ -30,9 +43,9 @@ uCore core owns:
 This model is practical with the current split and should be treated as a
 first-class contract:
 
-- `Snackbar` (uCore core): runtime API and queue/orchestration substrate.
-- `Popcorn Menu` (uCore core): lightweight launcher and status controls.
-- `SnackMachine` (extension): package manager and advanced snack tooling.
+- `Snackbar` (host): runtime API and queue/orchestration substrate.
+- `Popcorn Menu` (Snackbar): lightweight launcher and status controls.
+- `SnackMachine`: package manager and Developer Mode snack tooling.
 - `SnackShack` (extension UX): snack store/catalog browser.
 - `Snack` (extension content unit): a small script or code action.
 - `Snackbox` (extension bundle unit): a collection of related snacks.
@@ -42,16 +55,16 @@ components.
 
 ## Quick Start
 
+No per-repo venv: run from the one canonical venv via `PYTHONPATH`
+(`smx` is the installed console-script name for the same CLI).
+
 ```bash
-cd /Users/fredbook/Code/SnackMachine
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-smx doctor
-smx capabilities
+cd ~/Code/SnackMachine
+PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli doctor
+PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli capabilities
 ```
 
 ## Contract
 
-See docs/INTEGRATION_CONTRACT.md for uCore integration details.
-See docs/SNACK_TAXONOMY.md for the canonical domain vocabulary.
+See [docs/INTEGRATION_CONTRACT.md](docs/INTEGRATION_CONTRACT.md) for host integration details.
+See [docs/SNACK_TAXONOMY.md](docs/SNACK_TAXONOMY.md) for the canonical domain vocabulary.
