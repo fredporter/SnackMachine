@@ -11,6 +11,14 @@ from .action_runner import default_runner, ActionRunner
 from .bridge_client import BridgeError, submit_capture
 from .launcher import discover_launchers
 from .manifest import capability_manifest
+from .packs import (
+    PackError,
+    build_snackbox,
+    default_depot,
+    list_depot_snackboxes,
+    list_recipes,
+    verify_snackbox,
+)
 
 
 def cmd_doctor() -> int:
@@ -100,6 +108,16 @@ def main() -> None:
 
     sub.add_parser("actions", help="List available snack actions")
 
+    sub.add_parser("recipes", help="List snackbox recipes")
+    p_pack = sub.add_parser("pack", help="Build a snackbox into the Depot packaging store")
+    p_pack.add_argument("recipe_id", help="Recipe id, e.g. cogsocial")
+    p_pack.add_argument("--depot", default=None, help="Depot root (default ~/Code/Depot)")
+    p_pack.add_argument("--source", default=None, help="Override source checkout")
+    p_packs = sub.add_parser("packs", help="List snackboxes already in the Depot")
+    p_packs.add_argument("--depot", default=None, help="Depot root (default ~/Code/Depot)")
+    p_verify = sub.add_parser("verify-pack", help="Verify a snackbox tarball")
+    p_verify.add_argument("archive", help="Path to a snackbox .tar.gz")
+
     args = parser.parse_args()
 
     if args.command == "doctor":
@@ -136,6 +154,36 @@ def main() -> None:
         raise SystemExit(0)
     if args.command == "actions":
         raise SystemExit(cmd_actions())
+    if args.command == "recipes":
+        print(json.dumps({"recipes": list_recipes()}, indent=2))
+        raise SystemExit(0)
+    if args.command == "pack":
+        from pathlib import Path
+        try:
+            result = build_snackbox(
+                args.recipe_id,
+                depot=Path(args.depot).expanduser() if args.depot else default_depot(),
+                source=Path(args.source).expanduser() if args.source else None,
+            )
+        except PackError as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, indent=2))
+            raise SystemExit(1)
+        print(json.dumps({k: v for k, v in result.items() if k != "manifest"}, indent=2))
+        raise SystemExit(0)
+    if args.command == "packs":
+        from pathlib import Path
+        depot = Path(args.depot).expanduser() if args.depot else default_depot()
+        print(json.dumps({"packs": list_depot_snackboxes(depot)}, indent=2))
+        raise SystemExit(0)
+    if args.command == "verify-pack":
+        from pathlib import Path
+        try:
+            result = verify_snackbox(Path(args.archive).expanduser())
+        except PackError as exc:
+            print(json.dumps({"ok": False, "error": str(exc)}, indent=2))
+            raise SystemExit(1)
+        print(json.dumps(result, indent=2))
+        raise SystemExit(0)
 
     parser.print_help()
     raise SystemExit(2)

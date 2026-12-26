@@ -33,6 +33,7 @@ Required keys:
 - snacks.packages.install
 - snacks.packages.uninstall
 - snacks.packages.list
+- snacks.packages.pack
 
 ## uCore Behavior
 

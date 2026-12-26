@@ -18,3 +18,6 @@ smx = "snackmachine_ext.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["snackmachine_ext*"]
+
+[tool.setuptools.package-data]
+snackmachine_ext = ["recipes/*.json"]

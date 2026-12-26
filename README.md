@@ -68,3 +68,4 @@ PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli
 
 See [docs/INTEGRATION_CONTRACT.md](docs/INTEGRATION_CONTRACT.md) for host integration details.
 See [docs/SNACK_TAXONOMY.md](docs/SNACK_TAXONOMY.md) for the canonical domain vocabulary.
+See [docs/PACKS.md](docs/PACKS.md) for snackbox packaging into `~/Code/Depot/packs`.

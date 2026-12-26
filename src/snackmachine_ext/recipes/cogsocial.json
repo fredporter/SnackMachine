@@ -1,0 +1,19 @@
+{
+  "format": "udos-snackbox/1",
+  "id": "cogsocial",
+  "version": "0.1.0",
+  "title": "CogSocial drafts",
+  "owner": "CogSocial",
+  "source_repo": "CogSocial",
+  "product_roles": ["linux-server"],
+  "capabilities": ["social-drafts-read", "linux", "container"],
+  "secrets": ["snackbar://feedmachine/fredporter/api-token"],
+  "include": [
+    "builder/build_snack.py",
+    "docs/CONFIG-SHEET.md",
+    "docs/UNIVERSAL-SNACK.md",
+    "snacks/cogsocial/Dockerfile.tmpl",
+    "snacks/cogsocial/app.py",
+    "snacks/cogsocial/config-sheet.toml"
+  ]
+}

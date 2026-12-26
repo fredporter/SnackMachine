@@ -12,6 +12,7 @@ def capability_manifest() -> dict:
             "snacks.packages.install",
             "snacks.packages.uninstall",
             "snacks.packages.list",
+            "snacks.packages.pack",
             "snacks.submit",
             "snacks.bridge.apple_intelligence",
         ],
