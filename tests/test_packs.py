@@ -13,6 +13,7 @@ from snackmachine_ext.packs import (  # noqa: E402
     PackError,
     build_snackbox,
     list_recipes,
+    verify_pack,
     verify_snackbox,
 )
 
@@ -38,7 +39,10 @@ def _write_source(root: Path) -> None:
 
 def test_recipes_include_first_snackboxes():
     ids = {row["id"] for row in list_recipes()}
-    assert ids >= {"cogsocial", "ollama-addon"}
+    assert ids >= {
+        "cogsocial", "ollama-addon", "marksmith-shared",
+        "marksmith-linux-server", "marksmith-mac", "ucode", "wp-operations",
+    }
 
 
 def test_build_and_verify_snackbox(tmp_path, monkeypatch):
@@ -66,3 +70,32 @@ def test_literal_secret_fails_closed(tmp_path, monkeypatch):
         raise AssertionError("literal secret must fail the pack")
     except PackError as exc:
         assert "snackbar://" in str(exc)
+
+
+def test_build_and_verify_skillpack(tmp_path, monkeypatch):
+    names = [
+        "ecosystem", "setup-story", "owning-system-diagnosis",
+        "late-shift-rotation", "schedule-blocks", "marksmith-flows", "home-ssh",
+    ]
+    for name in names:
+        skill = tmp_path / "MarkSmith" / "skills" / name
+        skill.mkdir(parents=True)
+        (skill / "SKILL.md").write_text(
+            f"---\nname: {name}\ndescription: Fixture skill.\n---\n# {name}\n",
+            encoding="utf-8")
+    extra = tmp_path / "MarkSmith" / "skills" / "ecosystem" / "scripts"
+    extra.mkdir()
+    (extra / "check.py").write_text("print('ok')\n", encoding="utf-8")
+    monkeypatch.setenv("UDOS_CODE_ROOT", str(tmp_path))
+    depot = tmp_path / "Depot"
+    first = build_snackbox("marksmith-shared", depot=depot)
+    second = build_snackbox("marksmith-shared", depot=depot)
+    assert first["sha256"] == second["sha256"]
+    report = verify_pack(Path(first["path"]))
+    assert report["ok"] is True
+    assert report["files"] >= 8
+    assert Path(first["path"]).parent.name == "skills"
+    receipt = json.loads(
+        (depot / "receipts" / "skillpack-marksmith-shared-0.1.0.json").read_text())
+    assert receipt["kind"] == "skillpack"
+    assert receipt["sha256"] == first["sha256"]

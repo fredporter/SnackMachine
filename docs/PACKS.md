@@ -43,8 +43,19 @@ PYTHONPATH=cli ~/Code/MarkSmith/backend/.venv/bin/python -m sonic depot register
 
 Format `udos-skillpack/1`. Same Depot layout under `packs/skills/`.
 A skill pack is a reviewed `SKILL.md` tree for one owner or product role.
+Each archive contains `skillpack.json` plus the listed skill files.
 `sonic host apply` will install from the pack hash. Runtime builtin
 skills stay in MarkSmith; those are host Python modules.
+
+```sh
+cd ~/Code/SnackMachine
+PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli pack marksmith-shared --depot ~/Code/Depot
+PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli pack marksmith-linux-server --depot ~/Code/Depot
+PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli pack marksmith-mac --depot ~/Code/Depot
+PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli pack ucode --depot ~/Code/Depot
+PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli pack wp-operations --depot ~/Code/Depot
+PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli verify-pack ~/Code/Depot/packs/skills/marksmith-shared-0.1.0.tar.gz
+```
 
 User and community overlays stay in `~/Documents/Vault` and
 `~/Documents/Shared`.

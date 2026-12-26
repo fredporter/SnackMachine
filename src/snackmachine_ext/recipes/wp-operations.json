@@ -1,0 +1,14 @@
+{
+  "format": "udos-skillpack/1",
+  "id": "wp-operations",
+  "version": "0.1.0",
+  "title": "WordPress operations skills",
+  "owner": "wp-operations",
+  "source_repo": "wp-operations",
+  "product_roles": ["linux-server"],
+  "capabilities": ["skills", "wordpress"],
+  "skills": [
+    "wordpress-php",
+    "wp-operations"
+  ]
+}

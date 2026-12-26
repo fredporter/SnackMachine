@@ -15,9 +15,9 @@ from .packs import (
     PackError,
     build_snackbox,
     default_depot,
-    list_depot_snackboxes,
+    list_depot_packs,
     list_recipes,
-    verify_snackbox,
+    verify_pack,
 )
 
 
@@ -108,15 +108,15 @@ def main() -> None:
 
     sub.add_parser("actions", help="List available snack actions")
 
-    sub.add_parser("recipes", help="List snackbox recipes")
-    p_pack = sub.add_parser("pack", help="Build a snackbox into the Depot packaging store")
-    p_pack.add_argument("recipe_id", help="Recipe id, e.g. cogsocial")
+    sub.add_parser("recipes", help="List snackbox and skill-pack recipes")
+    p_pack = sub.add_parser("pack", help="Build a snackbox or skill pack into the Depot packaging store")
+    p_pack.add_argument("recipe_id", help="Recipe id, e.g. cogsocial or marksmith-shared")
     p_pack.add_argument("--depot", default=None, help="Depot root (default ~/Code/Depot)")
     p_pack.add_argument("--source", default=None, help="Override source checkout")
-    p_packs = sub.add_parser("packs", help="List snackboxes already in the Depot")
+    p_packs = sub.add_parser("packs", help="List snackboxes and skill packs already in the Depot")
     p_packs.add_argument("--depot", default=None, help="Depot root (default ~/Code/Depot)")
-    p_verify = sub.add_parser("verify-pack", help="Verify a snackbox tarball")
-    p_verify.add_argument("archive", help="Path to a snackbox .tar.gz")
+    p_verify = sub.add_parser("verify-pack", help="Verify a snackbox or skill-pack tarball")
+    p_verify.add_argument("archive", help="Path to a pack .tar.gz")
 
     args = parser.parse_args()
 
@@ -173,12 +173,12 @@ def main() -> None:
     if args.command == "packs":
         from pathlib import Path
         depot = Path(args.depot).expanduser() if args.depot else default_depot()
-        print(json.dumps({"packs": list_depot_snackboxes(depot)}, indent=2))
+        print(json.dumps({"packs": list_depot_packs(depot)}, indent=2))
         raise SystemExit(0)
     if args.command == "verify-pack":
         from pathlib import Path
         try:
-            result = verify_snackbox(Path(args.archive).expanduser())
+            result = verify_pack(Path(args.archive).expanduser())
         except PackError as exc:
             print(json.dumps({"ok": False, "error": str(exc)}, indent=2))
             raise SystemExit(1)

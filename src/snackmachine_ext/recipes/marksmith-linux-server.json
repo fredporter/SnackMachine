@@ -1,0 +1,17 @@
+{
+  "format": "udos-skillpack/1",
+  "id": "marksmith-linux-server",
+  "version": "0.1.0",
+  "title": "MarkSmith Linux Server skills",
+  "owner": "MarkSmith",
+  "source_repo": "MarkSmith",
+  "product_roles": ["linux-server"],
+  "capabilities": ["skills", "linux-server"],
+  "skills": [
+    "google-lane",
+    "betterbird",
+    "feedmachine-hub",
+    "linux-systemd-recovery",
+    "gridcore-page"
+  ]
+}

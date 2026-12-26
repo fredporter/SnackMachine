@@ -1,0 +1,19 @@
+{
+  "format": "udos-skillpack/1",
+  "id": "marksmith-shared",
+  "version": "0.1.0",
+  "title": "MarkSmith shared skills",
+  "owner": "MarkSmith",
+  "source_repo": "MarkSmith",
+  "product_roles": ["linux-server", "mac"],
+  "capabilities": ["skills", "shared-kernel"],
+  "skills": [
+    "ecosystem",
+    "setup-story",
+    "owning-system-diagnosis",
+    "late-shift-rotation",
+    "schedule-blocks",
+    "marksmith-flows",
+    "home-ssh"
+  ]
+}

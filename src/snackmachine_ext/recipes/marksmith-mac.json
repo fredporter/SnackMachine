@@ -1,0 +1,25 @@
+{
+  "format": "udos-skillpack/1",
+  "id": "marksmith-mac",
+  "version": "0.1.0",
+  "title": "MarkSmith Mac skills",
+  "owner": "MarkSmith",
+  "source_repo": "MarkSmith",
+  "product_roles": ["mac"],
+  "capabilities": ["skills", "mac"],
+  "skills": [
+    "apple-snacks",
+    "popcorn-launchd-recovery",
+    "muse-code-everyday",
+    "usx-recipe",
+    "usx-typography-audit",
+    "ui-surface-markup-audit",
+    "udos-documentation-index",
+    "udos-document-organisation",
+    "knowledge-curation",
+    "uflow-handoff",
+    "repo-rename-sweep",
+    "retire-or-keep-audit",
+    "show-spend-sales-forecast"
+  ]
+}

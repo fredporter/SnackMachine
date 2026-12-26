@@ -1,6 +1,7 @@
-"""Build reviewed snackboxes into the Depot packaging store.
+"""Build reviewed snackboxes and skill packs into the Depot packaging store.
 
 A snackbox is a versioned tarball plus a snackbox.json manifest.
+A skill pack is a versioned tarball plus a skillpack.json manifest.
 Secrets stay as snackbar:// references. Depot keeps the hash.
 """
 from __future__ import annotations
@@ -68,10 +69,10 @@ def load_recipe(recipe_id: str) -> dict[str, Any]:
     path = recipes_dir() / f"{recipe_id}.json"
     if not path.is_file():
         known = ", ".join(sorted(p.stem for p in recipes_dir().glob("*.json")))
-        raise PackError(f"Unknown snackbox recipe '{recipe_id}'. Known: {known or 'none'}")
+        raise PackError(f"Unknown pack recipe '{recipe_id}'. Known: {known or 'none'}")
     recipe = json.loads(path.read_text(encoding="utf-8"))
-    if recipe.get("format") != FORMAT:
-        raise PackError(f"{path.name} is not a {FORMAT} recipe")
+    if recipe.get("format") not in {FORMAT, SKILL_FORMAT}:
+        raise PackError(f"{path.name} is not a {FORMAT} or {SKILL_FORMAT} recipe")
     if recipe.get("id") != recipe_id:
         raise PackError(f"{path.name} id does not match recipe name")
     return recipe
@@ -86,6 +87,8 @@ def list_recipes() -> list[dict[str, Any]]:
             "version": recipe.get("version"),
             "title": recipe.get("title"),
             "source_repo": recipe.get("source_repo"),
+            "format": recipe.get("format"),
+            "kind": "skillpack" if recipe.get("format") == SKILL_FORMAT else "snackbox",
         })
     return rows
 
@@ -104,7 +107,40 @@ def _scan_payload(rel: str, text: str) -> list[str]:
     return found
 
 
+def collect_skill_payload(recipe: dict[str, Any], source: Path) -> tuple[list[dict[str, Any]], list[str]]:
+    files = []
+    secrets: list[str] = []
+    names = list(recipe.get("skills") or [])
+    if not names:
+        raise PackError(f"{recipe.get('id')} has no skills")
+    for name in names:
+        root = (source / "skills" / name).resolve()
+        try:
+            root.relative_to(source.resolve())
+        except ValueError as exc:
+            raise PackError(f"skills/{name} escapes the source checkout") from exc
+        if not (root / "SKILL.md").is_file():
+            raise PackError(f"Missing skill: {root / 'SKILL.md'}")
+        for path in sorted(root.rglob("*")):
+            if not path.is_file():
+                continue
+            if path.suffix == ".pyc" or "__pycache__" in path.parts or path.name == ".DS_Store":
+                continue
+            rel = path.relative_to(source).as_posix()
+            data = path.read_bytes()
+            secrets.extend(_scan_payload(rel, data.decode("utf-8", errors="replace")))
+            files.append({
+                "path": rel,
+                "sha256": sha256_bytes(data),
+                "bytes": len(data),
+                "data": data,
+            })
+    return files, secrets
+
+
 def collect_payload(recipe: dict[str, Any], source: Path) -> tuple[list[dict[str, Any]], list[str]]:
+    if recipe.get("format") == SKILL_FORMAT:
+        return collect_skill_payload(recipe, source)
     files = []
     secrets: list[str] = []
     for rel in recipe.get("include") or []:
@@ -136,11 +172,12 @@ def collect_payload(recipe: dict[str, Any], source: Path) -> tuple[list[dict[str
 
 def snackbox_manifest(recipe: dict[str, Any], files: list[dict[str, Any]],
                       secrets: list[str]) -> dict[str, Any]:
-    return {
-        "format": FORMAT,
+    skillpack = recipe.get("format") == SKILL_FORMAT
+    manifest = {
+        "format": SKILL_FORMAT if skillpack else FORMAT,
         "id": recipe["id"],
         "version": recipe["version"],
-        "kind": "snackbox",
+        "kind": "skillpack" if skillpack else "snackbox",
         "title": recipe.get("title") or recipe["id"],
         "owner": recipe.get("owner") or recipe.get("source_repo"),
         "source_repo": recipe.get("source_repo"),
@@ -152,13 +189,20 @@ def snackbox_manifest(recipe: dict[str, Any], files: list[dict[str, Any]],
             for row in files
         ],
     }
+    if skillpack:
+        manifest["skills"] = list(recipe.get("skills") or [])
+    return manifest
+
+
+def _manifest_name(manifest: dict[str, Any]) -> str:
+    return "skillpack.json" if manifest.get("format") == SKILL_FORMAT else "snackbox.json"
 
 
 def _tar_bytes(manifest: dict[str, Any], files: list[dict[str, Any]]) -> bytes:
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w") as tar:
         manifest_bytes = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
-        info = tarfile.TarInfo("snackbox.json")
+        info = tarfile.TarInfo(_manifest_name(manifest))
         info.size = len(manifest_bytes)
         info.mtime = 0
         info.mode = 0o644
@@ -173,7 +217,8 @@ def _tar_bytes(manifest: dict[str, Any], files: list[dict[str, Any]]) -> bytes:
 
 
 def pack_path(depot: Path, recipe: dict[str, Any]) -> Path:
-    return depot / "packs" / "snacks" / f"{recipe['id']}-{recipe['version']}.tar.gz"
+    folder = "skills" if recipe.get("format") == SKILL_FORMAT else "snacks"
+    return depot / "packs" / folder / f"{recipe['id']}-{recipe['version']}.tar.gz"
 
 
 def build_snackbox(
@@ -194,11 +239,12 @@ def build_snackbox(
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(archive)
     digest = sha256_file(dest)
+    kind = "skillpack" if recipe.get("format") == SKILL_FORMAT else "snackbox"
     receipt = {
         "action": "pack",
-        "kind": "snackbox",
+        "kind": kind,
         "id": f"{recipe['id']}-{recipe['version']}",
-        "format": FORMAT,
+        "format": recipe.get("format") or FORMAT,
         "file_name": dest.name,
         "relative_path": str(dest.relative_to(depot_root)),
         "sha256": digest,
@@ -209,7 +255,7 @@ def build_snackbox(
     }
     receipts = depot_root / "receipts"
     receipts.mkdir(parents=True, exist_ok=True)
-    receipt_path = receipts / f"snackbox-{recipe['id']}-{recipe['version']}.json"
+    receipt_path = receipts / f"{kind}-{recipe['id']}-{recipe['version']}.json"
     receipt_path.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     return {
         "ok": True,
@@ -225,23 +271,36 @@ def build_snackbox(
     }
 
 
-def read_snackbox(archive: Path) -> dict[str, Any]:
+def read_pack(archive: Path) -> dict[str, Any]:
     with tarfile.open(archive, mode="r:gz") as tar:
-        member = tar.extractfile("snackbox.json")
-        if member is None:
-            raise PackError(f"{archive.name} has no snackbox.json")
-        manifest = json.loads(member.read().decode("utf-8"))
         names = set(tar.getnames())
-    if manifest.get("format") != FORMAT:
-        raise PackError(f"{archive.name} is not a {FORMAT} pack")
+        manifest_name = "skillpack.json" if "skillpack.json" in names else "snackbox.json"
+        member = tar.extractfile(manifest_name)
+        if member is None:
+            raise PackError(f"{archive.name} has no {manifest_name}")
+        manifest = json.loads(member.read().decode("utf-8"))
+    expected = SKILL_FORMAT if manifest_name == "skillpack.json" else FORMAT
+    if manifest.get("format") != expected:
+        raise PackError(f"{archive.name} is not a {expected} pack")
     missing = [row["path"] for row in manifest.get("files") or [] if row["path"] not in names]
     if missing:
         raise PackError(f"{archive.name} is missing: {', '.join(missing)}")
     return manifest
 
 
+def read_snackbox(archive: Path) -> dict[str, Any]:
+    manifest = read_pack(archive)
+    if manifest.get("format") != FORMAT:
+        raise PackError(f"{archive.name} is not a {FORMAT} pack")
+    return manifest
+
+
 def verify_snackbox(archive: Path) -> dict[str, Any]:
-    manifest = read_snackbox(archive)
+    return verify_pack(archive)
+
+
+def verify_pack(archive: Path) -> dict[str, Any]:
+    manifest = read_pack(archive)
     with tarfile.open(archive, mode="r:gz") as tar:
         for row in manifest.get("files") or []:
             member = tar.extractfile(row["path"])
@@ -273,7 +332,30 @@ def list_depot_snackboxes(depot: Path | None = None) -> list[dict[str, Any]]:
             "id": manifest["id"],
             "version": manifest["version"],
             "title": manifest.get("title"),
+            "kind": "snackbox",
             "path": str(archive),
             "sha256": sha256_file(archive),
         })
     return rows
+
+
+def list_depot_skillpacks(depot: Path | None = None) -> list[dict[str, Any]]:
+    root = (depot or default_depot()) / "packs" / "skills"
+    if not root.is_dir():
+        return []
+    rows = []
+    for archive in sorted(root.glob("*.tar.gz")):
+        manifest = read_pack(archive)
+        rows.append({
+            "id": manifest["id"],
+            "version": manifest["version"],
+            "title": manifest.get("title"),
+            "kind": "skillpack",
+            "path": str(archive),
+            "sha256": sha256_file(archive),
+        })
+    return rows
+
+
+def list_depot_packs(depot: Path | None = None) -> list[dict[str, Any]]:
+    return list_depot_snackboxes(depot) + list_depot_skillpacks(depot)
