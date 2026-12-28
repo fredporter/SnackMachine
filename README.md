@@ -69,3 +69,18 @@ PYTHONPATH=src ~/Code/MarkSmith/backend/.venv/bin/python -m snackmachine_ext.cli
 See [docs/INTEGRATION_CONTRACT.md](docs/INTEGRATION_CONTRACT.md) for host integration details.
 See [docs/SNACK_TAXONOMY.md](docs/SNACK_TAXONOMY.md) for the canonical domain vocabulary.
 See [docs/PACKS.md](docs/PACKS.md) for snackbox packaging into `~/Code/Depot/packs`.
+
+## Vision (2026-12-28)
+
+SnackMachine is the snack catalogue: discover, install and arrange Snacks; the runtime is Snackbar.
+
+Part of the Swiss-army library: Skills, Snacks and markdown (memory) that
+users arrange their way; break-off modules that just work standalone,
+including cut-down installs on older machines; offline-first with the
+user and home network at the centre; Sonic Screwdriver for Terminal
+ops, CmMint for Desktop, Macs first-class; Depot-pinned third-party
+software so outsourced pieces are no maintenance; rid proprietary where
+a lean open replacement does the job. Canonical statement:
+`~/Code/MarkSmith/docs/VISION.md` (github.com/fredporter/MarkSmith,
+`docs/VISION.md`). Developer notes live in `docs/developer-notes/`,
+separated from general docs and specs — see the docs index.
