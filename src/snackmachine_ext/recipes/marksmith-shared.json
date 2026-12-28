@@ -5,8 +5,14 @@
   "title": "MarkSmith shared skills",
   "owner": "MarkSmith",
   "source_repo": "MarkSmith",
-  "product_roles": ["linux-server", "mac"],
-  "capabilities": ["skills", "shared-kernel"],
+  "product_roles": [
+    "linux-server",
+    "mac"
+  ],
+  "capabilities": [
+    "skills",
+    "shared-kernel"
+  ],
   "skills": [
     "ecosystem",
     "setup-story",
@@ -15,5 +21,7 @@
     "schedule-blocks",
     "marksmith-flows",
     "home-ssh"
-  ]
+  ],
+  "manifest_id": "pack-marksmith-shared",
+  "manifest": "SonicScrewdriver/manifest/modules.toml"
 }

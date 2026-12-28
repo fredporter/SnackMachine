@@ -5,10 +5,17 @@
   "title": "WordPress operations skills",
   "owner": "wp-operations",
   "source_repo": "wp-operations",
-  "product_roles": ["linux-server"],
-  "capabilities": ["skills", "wordpress"],
+  "product_roles": [
+    "linux-server"
+  ],
+  "capabilities": [
+    "skills",
+    "wordpress"
+  ],
   "skills": [
     "wordpress-php",
     "wp-operations"
-  ]
+  ],
+  "manifest_id": "pack-wp-operations",
+  "manifest": "SonicScrewdriver/manifest/modules.toml"
 }

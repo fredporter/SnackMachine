@@ -5,9 +5,17 @@
   "title": "Ollama (iMac)",
   "owner": "OllamaAddon",
   "source_repo": "OllamaAddon",
-  "product_roles": ["mac"],
-  "capabilities": ["ollama", "apple-m4-plus", "mcp"],
-  "secrets": ["snackbar://snackbar/bridge/token"],
+  "product_roles": [
+    "mac"
+  ],
+  "capabilities": [
+    "ollama",
+    "apple-m4-plus",
+    "mcp"
+  ],
+  "secrets": [
+    "snackbar://snackbar/bridge/token"
+  ],
   "include": [
     "catalogue/ollama-addon.json",
     "config-sheet.toml",
@@ -16,5 +24,7 @@
     "ollama_addon/cli.py",
     "ollama_addon/mcp_server.py",
     "snacks/ollama-imac.toml"
-  ]
+  ],
+  "manifest_id": "pack-ollama-addon",
+  "manifest": "SonicScrewdriver/manifest/modules.toml"
 }
