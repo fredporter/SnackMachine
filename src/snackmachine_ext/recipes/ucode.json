@@ -5,11 +5,19 @@
   "title": "uCode page skills",
   "owner": "uCode",
   "source_repo": "uCode",
-  "product_roles": ["linux-server", "mac"],
-  "capabilities": ["skills", "gridcore"],
+  "product_roles": [
+    "linux-server",
+    "mac"
+  ],
+  "capabilities": [
+    "skills",
+    "gridcore"
+  ],
   "skills": [
     "gridcore-recipe",
     "teletext-graphics",
     "teletext-page"
-  ]
+  ],
+  "manifest_id": "pack-ucode",
+  "manifest": "SonicScrewdriver/manifest/modules.toml"
 }

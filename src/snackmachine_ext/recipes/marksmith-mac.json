@@ -5,8 +5,13 @@
   "title": "MarkSmith Mac skills",
   "owner": "MarkSmith",
   "source_repo": "MarkSmith",
-  "product_roles": ["mac"],
-  "capabilities": ["skills", "mac"],
+  "product_roles": [
+    "mac"
+  ],
+  "capabilities": [
+    "skills",
+    "mac"
+  ],
   "skills": [
     "apple-snacks",
     "popcorn-launchd-recovery",
@@ -21,5 +26,7 @@
     "repo-rename-sweep",
     "retire-or-keep-audit",
     "show-spend-sales-forecast"
-  ]
+  ],
+  "manifest_id": "pack-marksmith-mac",
+  "manifest": "SonicScrewdriver/manifest/modules.toml"
 }

@@ -5,13 +5,20 @@
   "title": "MarkSmith Linux Server skills",
   "owner": "MarkSmith",
   "source_repo": "MarkSmith",
-  "product_roles": ["linux-server"],
-  "capabilities": ["skills", "linux-server"],
+  "product_roles": [
+    "linux-server"
+  ],
+  "capabilities": [
+    "skills",
+    "linux-server"
+  ],
   "skills": [
     "google-lane",
     "betterbird",
     "feedmachine-hub",
     "linux-systemd-recovery",
     "gridcore-page"
-  ]
+  ],
+  "manifest_id": "pack-marksmith-linux-server",
+  "manifest": "SonicScrewdriver/manifest/modules.toml"
 }

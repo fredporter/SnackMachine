@@ -5,9 +5,17 @@
   "title": "CogSocial drafts",
   "owner": "CogSocial",
   "source_repo": "CogSocial",
-  "product_roles": ["linux-server"],
-  "capabilities": ["social-drafts-read", "linux", "container"],
-  "secrets": ["snackbar://feedmachine/fredporter/api-token"],
+  "product_roles": [
+    "linux-server"
+  ],
+  "capabilities": [
+    "social-drafts-read",
+    "linux",
+    "container"
+  ],
+  "secrets": [
+    "snackbar://feedmachine/fredporter/api-token"
+  ],
   "include": [
     "builder/build_snack.py",
     "docs/CONFIG-SHEET.md",
@@ -15,5 +23,7 @@
     "snacks/cogsocial/Dockerfile.tmpl",
     "snacks/cogsocial/app.py",
     "snacks/cogsocial/config-sheet.toml"
-  ]
+  ],
+  "manifest_id": "pack-cogsocial",
+  "manifest": "SonicScrewdriver/manifest/modules.toml"
 }
