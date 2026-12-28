@@ -4,7 +4,7 @@ SnackMachine is the catalogue/install lane for Snacks in the
 MarkSmith family: packaged snack catalogs, install flows, and
 Developer Mode snack operations. Snacks belong to Snackbar;
 SnackMachine catalogues and installs them. Feeds belong to
-Feedmachine.
+FeedMachine.
 
 **Easy install (family hosts):** Sonic 0.1.0 one platform-detected
 install link (GitHub Releases) — Linux `sonic_0.1.0_amd64.deb`

@@ -8,4 +8,4 @@ Snacks (SnackMachine catalogue): Reminders, Mail VIP, Contacts VIP, Notes, Calen
 
 Skills are MarkSmith workflow/maintenance, not snacks: knowledge/curation, spool, vault, system, writing, inbox. Retired candidates: ollama_health, ollama_models, engineering_reconcile, lint_fix (dev), device_research. Destructive skills stay confirmation-gated: spool_destroy, reset_database.
 
-Feeds: incoming/outgoing parsing moves to Feedmachine; MarkSmith Feeds tab becomes review-and-route only.
+Feeds: incoming/outgoing parsing moves to FeedMachine; MarkSmith Feeds tab becomes review-and-route only.
