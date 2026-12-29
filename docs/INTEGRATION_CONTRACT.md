@@ -39,7 +39,7 @@ Required keys:
 
 When extension is unavailable:
 
-- uCore keeps popcorn menu and core snack workspace active.
+- uCore keeps SnackShack menu and core snack workspace active.
 - Packaged snack actions are hidden or disabled.
 
 When extension is available:
@@ -52,7 +52,7 @@ When extension is available:
 uCore core:
 
 - daemon lifecycle and health
-- popcorn menu and launchers
+- SnackShack menu and launchers
 - baseline snack queue/status routes
 
 SnackMachine extension:

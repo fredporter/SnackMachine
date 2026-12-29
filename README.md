@@ -33,7 +33,7 @@ This extension owns:
 The host (MarkSmith backend + Snackbar) owns:
 
 - backend daemon
-- Popcorn menu and launchers (Snackbar, canonical venv:
+- SnackShack menu and launchers (Snackbar, canonical venv:
   `python -m snackbar.popcorn.unified_menu_simple`)
 - health checks and lifecycle
 - baseline snack queue/status APIs
