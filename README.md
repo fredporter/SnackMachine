@@ -71,7 +71,7 @@ See [docs/PACKS.md](docs/PACKS.md) for snackbox packaging into `~/Code/Depot/pac
 
 ## Vision (2026-12-28)
 
-SnackMachine is the snack catalogue: discover, install and arrange Snacks; the runtime is SnackMachine.
+SnackShack is the snack catalogue: discover, install and arrange Snacks; the runtime is SnackMachine.
 
 Part of the Swiss-army library: Skills, Snacks and markdown (memory) that
 users arrange their way; break-off modules that just work standalone,
