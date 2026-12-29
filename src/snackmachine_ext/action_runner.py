@@ -1,4 +1,4 @@
-"""Unified Action Runner & Executor for Snackbar / SnackMachine.
+"""Unified Action Runner & Executor for SnackMachine / SnackMachine.
 
 Implements the single action language specified in UDOS_PRODUCT_REFACTOR_PLAN_2026-09-12 Section 10:
 - ID, version, title, inputs, required platform, permissions.
@@ -63,7 +63,7 @@ class ActionReceipt:
 
 
 class ActionRunner:
-    """Minimal standalone executor for Snackbar actions."""
+    """Minimal standalone executor for SnackMachine actions."""
 
     def __init__(self) -> None:
         self._actions: Dict[str, ActionDefinition] = {}

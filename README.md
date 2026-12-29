@@ -1,10 +1,10 @@
-# SnackMachine
+# SnackShack
 
-SnackMachine is the catalogue/install lane for Snacks in the
+SnackShack is the store/catalogue/install lane for Snacks in the
 MarkSmith family: packaged snack catalogs, install flows, and
-Developer Mode snack operations. Snacks belong to Snackbar;
-SnackMachine catalogues and installs them. Feeds belong to
-FeedMachine.
+Developer Mode snack operations. Snacks belong to SnackMachine;
+SnackShack catalogues and installs them. Feeds belong to
+FeedMaster.
 
 **Easy install (family hosts):** Sonic 0.1.0 one platform-detected
 install link (GitHub Releases) — Linux `sonic_0.1.0_amd64.deb`
@@ -30,10 +30,10 @@ This extension owns:
 - optional snack catalogs
 - extension capability handshake
 
-The host (MarkSmith backend + Snackbar) owns:
+The host (MarkSmith backend + SnackMachine) owns:
 
 - backend daemon
-- SnackShack menu and launchers (Snackbar, canonical venv:
+- SnackBar and launchers (SnackMachine, canonical venv:
   `python -m snackbar.popcorn.unified_menu_simple`)
 - health checks and lifecycle
 - baseline snack queue/status APIs
@@ -43,15 +43,14 @@ The host (MarkSmith backend + Snackbar) owns:
 This model is practical with the current split and should be treated as a
 first-class contract:
 
-- `Snackbar` (host): runtime API and queue/orchestration substrate.
-- `Popcorn Menu` (Snackbar): lightweight launcher and status controls.
-- `SnackMachine`: package manager and Developer Mode snack tooling.
-- `SnackShack` (extension UX): snack store/catalog browser.
+- `SnackMachine` (runtime, slug `Snackbar`): runtime API and queue/orchestration substrate.
+- `SnackBar` (menu): lightweight launcher and status controls.
+- `SnackShack` (store/catalogue, slug `SnackMachine`): snack store/catalog browser, package manager and Developer Mode snack tooling.
 - `Snack` (extension content unit): a small script or code action.
 - `Snackbox` (extension bundle unit): a collection of related snacks.
 
-Keep SnackShack as the store metaphor and avoid using it for runtime
-components.
+Definitions (Fred, 2026-12-29): SnackShack = store/catalogue,
+SnackMachine = runtime, SnackBar = menu, FeedMaster = feeds/social.
 
 ## Quick Start
 
@@ -72,7 +71,7 @@ See [docs/PACKS.md](docs/PACKS.md) for snackbox packaging into `~/Code/Depot/pac
 
 ## Vision (2026-12-28)
 
-SnackMachine is the snack catalogue: discover, install and arrange Snacks; the runtime is Snackbar.
+SnackMachine is the snack catalogue: discover, install and arrange Snacks; the runtime is SnackMachine.
 
 Part of the Swiss-army library: Skills, Snacks and markdown (memory) that
 users arrange their way; break-off modules that just work standalone,

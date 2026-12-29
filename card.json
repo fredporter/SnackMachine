@@ -1,11 +1,11 @@
 {
   "schema": "udos.ui-hub-card/1",
   "id": "snackmachine",
-  "title": "SnackMachine",
-  "description": "Catalogue and install",
-  "icon": "inventory_2",
+  "title": "SnackShack",
+  "description": "Store/catalogue and install",
+  "icon": "storefront",
   "kind": "surface",
   "route": "/snacks",
-  "owner": "SnackMachine",
+  "owner": "SnackShack",
   "repository": "https://github.com/fredporter/SnackMachine"
 }

@@ -8,7 +8,7 @@
   Snacks.
 - `SnackMachine`: extension runtime that manages SnackShack, install state, and
   extension capabilities.
-- `Snackbar`: uCore core daemon API/runtime (not the extension store).
+- `SnackMachine`: uCore core daemon API/runtime (not the extension store).
 
 ## Extension Identity
 
@@ -39,7 +39,7 @@ Required keys:
 
 When extension is unavailable:
 
-- uCore keeps SnackShack menu and core snack workspace active.
+- uCore keeps SnackBar and core snack workspace active.
 - Packaged snack actions are hidden or disabled.
 
 When extension is available:
@@ -52,7 +52,7 @@ When extension is available:
 uCore core:
 
 - daemon lifecycle and health
-- SnackShack menu and launchers
+- SnackBar and launchers
 - baseline snack queue/status routes
 
 SnackMachine extension:

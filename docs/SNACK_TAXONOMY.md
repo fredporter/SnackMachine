@@ -26,11 +26,11 @@ plugin contracts remain consistent.
   - Extension/plugin that powers SnackShack and manages package lifecycle.
   - Provides capability handshake to uCore.
 
-- `Snackbar`
+- `SnackMachine`
   - Core uCore runtime service and API substrate.
   - Not the store/catalog.
 
-- `Popcorn Menu`
+- `SnackBar`
   - Core uCore menu bar launcher/status interface.
   - Opens core surfaces and extension-aware entry points.
 
@@ -38,7 +38,7 @@ plugin contracts remain consistent.
 
 This taxonomy matches the current architecture and is practical:
 
-- Core remains stable and minimal (Snackbar + Popcorn Menu).
+- Core remains stable and minimal (SnackMachine + SnackBar).
 - Extension can iterate rapidly (SnackMachine + SnackShack + package workflows).
 - Naming reduces confusion between runtime and marketplace concepts.
 
@@ -60,7 +60,7 @@ This taxonomy matches the current architecture and is practical:
 
 ## Lifecycle
 
-1. User opens Popcorn Menu (core).
+1. User opens SnackBar (core).
 2. User opens Snacks Workspace (core).
 3. If extension present, user can open SnackShack (extension store).
 4. User installs Snackboxes and runs Snacks.

@@ -1,4 +1,4 @@
-"""Tests for Standalone Snackbar & Apple Activity (Milestone P6).
+"""Tests for Standalone SnackMachine & Apple Activity (Milestone P6).
 
 Verifies:
 1. Product launcher discovery: Installed products present, absent products strictly hidden.
